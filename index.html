@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>امتحان سحب العينات</title>
+<meta name="description" content="امتحان تدريبي عربي على سحب العينات: أنواع التيوبات وألوانها، المواد اللي جواها، ترتيب السحب، الأخطاء الشائعة، وقبول ورفض العينات. 30 سؤال، والنتيجة في الآخر مع مراجعة الأخطاء.">
+<meta name="theme-color" content="#0f7b7b">
+<meta property="og:title" content="امتحان سحب العينات">
+<meta property="og:description" content="30 سؤال على سحب العينات: التيوبات، ترتيب السحب، الأخطاء، وقبول ورفض العينات.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='4' width='10' height='4' rx='1.5' fill='%230f7b7b'/%3E%3Crect x='10' y='7' width='12' height='21' rx='5' fill='%23ffffff' stroke='%230f7b7b' stroke-width='1.6'/%3E%3Crect x='12.2' y='17' width='7.6' height='9' rx='3.6' fill='%23b3202a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="topbar">
+  <div class="top-inner">
+    <div class="brandmark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><rect x="11" y="3" width="10" height="5" rx="2" fill="#0f7b7b"/><rect x="9.6" y="7" width="12.8" height="21" rx="5.5" fill="#ffffff" stroke="#0f7b7b" stroke-width="1.8"/><rect x="12" y="17" width="8" height="9" rx="4" fill="#b3202a"/></svg>
+    </div>
+    <div class="top-title">امتحان سحب العينات</div>
+    <div class="top-meta" id="topMeta"></div>
+  </div>
+  <div class="progress" id="progressWrap" hidden><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<main class="wrap">
+
+  <section id="screen-start" class="screen">
+    <div class="card hero">
+      <div class="hero-fig" id="heroFig" aria-hidden="true"></div>
+      <h1>امتحان سحب العينات</h1>
+      <p class="lead">30 سؤال على كل اللي بيفرق في سحب العينة: التيوبات وإضافاتها، ترتيب السحب، الأخطاء الشائعة، وقبول ورفض العينات.</p>
+      <ul class="facts">
+        <li>24 سؤال اختيار من متعدد + 6 صح / غلط</li>
+        <li>مفيش وقت محدد، خد راحتك في كل سؤال</li>
+        <li>النتيجة بتظهرلك لوحدك في الآخر، مفيش اسم أو إيميل ولا بيانات بتتسجل</li>
+        <li>في الآخر نسبة مئوية + مراجعة كل غلطة مع الإجابة الصح والسبب</li>
+      </ul>
+      <button class="btn btn-primary" id="startBtn" type="button">ابدأ الامتحان</button>
+      <p class="hint">الأسئلة كلها متأكدة من المراجع، ومفيش سؤال فيه لبس.</p>
+    </div>
+  </section>
+
+  <section id="screen-quiz" class="screen" hidden>
+    <div class="qmeta">
+      <span class="chip" id="qTopic"></span>
+      <span class="qcount" id="qCount"></span>
+    </div>
+    <div class="card qcard">
+      <div class="qfig" id="qFig" hidden></div>
+      <h2 class="qtext" id="qText" tabindex="-1"></h2>
+      <div class="options" id="options" role="group" aria-label="اختيارات الإجابة"></div>
+    </div>
+    <div class="navrow">
+      <button class="btn btn-primary" id="nextBtn" type="button" disabled>التالي</button>
+    </div>
+  </section>
+
+  <section id="screen-result" class="screen" hidden>
+    <div class="card result-card">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 160 160" class="ring" aria-hidden="true">
+          <circle cx="80" cy="80" r="66" class="ring-bg"></circle>
+          <circle cx="80" cy="80" r="66" class="ring-fg" id="ringFg"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="pct" id="resPct">0%</div>
+          <div class="pct-label">النتيجة</div>
+        </div>
+      </div>
+      <h2 class="res-msg" id="resMsg"></h2>
+      <div class="stats">
+        <div class="stat ok"><b id="resOk">0</b><span>صح</span></div>
+        <div class="stat bad"><b id="resBad">0</b><span>غلط</span></div>
+        <div class="stat"><b id="resTotal">30</b><span>إجمالي الأسئلة</span></div>
+      </div>
+      <p class="note">النتيجة دي ظهرت لك لوحدك. مفيش بيانات اتسجلت ومفيش حاجة اتبعتت لأي حد.</p>
+      <div class="result-actions">
+        <a class="btn btn-ghost" href="#reviewWrap" id="jumpReview">مراجعة الأخطاء</a>
+        <button class="btn btn-primary" id="againBtn" type="button">إعادة الامتحان</button>
+      </div>
+    </div>
+
+    <div id="reviewWrap" class="review"></div>
+    <div id="allWrap"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  امتحان تدريبي — سحب العينات · كل الإجابات الصح والسبب ظاهرين في المراجعة بعد الامتحان
+</footer>
+
+<script src="figures.js"></script>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
